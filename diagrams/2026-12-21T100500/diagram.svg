@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040">
+  <rect x="0" y="0" width="1600" height="1040" fill="#E8EEF4"/>
+  <rect x="0" y="0" width="1600" height="92" fill="#16324F"/>
+  <rect x="0" y="92" width="1600" height="6" fill="#C9A227"/>
+  <text x="40" y="42" fill="#FFFFFF" font-size="28" font-weight="700">佣金中台 · 系统上下文</text>
+  <text x="40" y="72" fill="#D6E2EE" font-size="15">第一期代发计算打开 · 广告只同步关系、不计算 · 规则权限在业务系统</text>
+  <rect x="1188" y="28" width="372" height="40" rx="8" fill="#214866"/>
+  <text x="1374" y="54" fill="#F4E4A8" font-size="14" text-anchor="middle">中台不判断哪个业务员能配哪条规则</text>
+
+  <!-- zone backgrounds -->
+  <rect x="24" y="118" width="430" height="668" rx="16" fill="#F7FAFC" stroke="#D5DEE8" stroke-width="1.5"/>
+  <rect x="548" y="118" width="504" height="668" rx="16" fill="#F3F7FB" stroke="#C5D4E4" stroke-width="1.5"/>
+  <rect x="1146" y="118" width="430" height="668" rx="16" fill="#F7FAFC" stroke="#D5DEE8" stroke-width="1.5"/>
+
+  <text x="48" y="148" fill="#5B6B7C" font-size="13" font-weight="700">调用方</text>
+  <text x="572" y="148" fill="#5B6B7C" font-size="13" font-weight="700">中台边界</text>
+  <text x="1170" y="148" fill="#5B6B7C" font-size="13" font-weight="700">依赖与下游</text>
+
+  <!-- LEFT: 代发业务系统 -->
+  <rect x="48" y="168" width="382" height="96" rx="12" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.8"/>
+  <rect x="48" y="168" width="10" height="96" rx="4" fill="#2B6CB0"/>
+  <circle cx="86" cy="216" r="18" fill="#E8F1FB"/>
+  <rect x="78" y="206" width="16" height="20" rx="2" fill="#2B6CB0"/>
+  <text x="118" y="206" fill="#1A365D" font-size="18" font-weight="700">代发业务系统</text>
+  <text x="118" y="232" fill="#3D5A73" font-size="13">同步关系、配规则、推业绩、下期调整</text>
+  <text x="118" y="252" fill="#2B6CB0" font-size="12">写入 · 第一期计算打开</text>
+
+  <!-- LEFT: 广告系统 -->
+  <rect x="48" y="280" width="382" height="96" rx="12" fill="#FFFFFF" stroke="#C05621" stroke-width="1.8"/>
+  <rect x="48" y="280" width="10" height="96" rx="4" fill="#C05621"/>
+  <circle cx="86" cy="328" r="18" fill="#FDEDE4"/>
+  <polygon points="86,314 100,328 86,342 72,328" fill="#C05621"/>
+  <text x="118" y="318" fill="#7B341E" font-size="18" font-weight="700">广告系统</text>
+  <text x="118" y="344" fill="#3D5A73" font-size="13">只同步和调整关系，本期不计算</text>
+  <text x="118" y="364" fill="#C05621" font-size="12">本期只同步关系</text>
+
+  <!-- LEFT: 中台页面 -->
+  <rect x="48" y="392" width="382" height="96" rx="12" fill="#FFFFFF" stroke="#2C7A7B" stroke-width="1.8"/>
+  <rect x="48" y="392" width="10" height="96" rx="4" fill="#2C7A7B"/>
+  <circle cx="86" cy="440" r="18" fill="#E6F4F4"/>
+  <rect x="76" y="430" width="20" height="14" rx="2" fill="#2C7A7B"/>
+  <rect x="80" y="446" width="12" height="4" rx="1" fill="#2C7A7B"/>
+  <text x="118" y="430" fill="#234E52" font-size="18" font-weight="700">中台页面</text>
+  <text x="118" y="456" fill="#3D5A73" font-size="13">新建调整关系、配代发规则</text>
+  <text x="118" y="476" fill="#2C7A7B" font-size="12">运营入口</text>
+
+  <!-- LEFT: 财务 -->
+  <rect x="48" y="504" width="382" height="96" rx="12" fill="#FFFFFF" stroke="#6B46C1" stroke-width="1.8"/>
+  <rect x="48" y="504" width="10" height="96" rx="4" fill="#6B46C1"/>
+  <circle cx="86" cy="552" r="18" fill="#F0EAFB"/>
+  <rect x="76" y="544" width="20" height="16" rx="2" fill="#6B46C1"/>
+  <text x="118" y="542" fill="#44337A" font-size="18" font-weight="700">财务</text>
+  <text x="118" y="568" fill="#3D5A73" font-size="13">查询；入账失败时再次提交</text>
+  <text x="118" y="588" fill="#6B46C1" font-size="12">查询 + 失败重提</text>
+
+  <!-- LEFT: CRM -->
+  <rect x="48" y="616" width="382" height="96" rx="12" fill="#FFFFFF" stroke="#2F855A" stroke-width="1.8"/>
+  <rect x="48" y="616" width="10" height="96" rx="4" fill="#2F855A"/>
+  <circle cx="86" cy="664" r="18" fill="#E6F4EC"/>
+  <circle cx="86" cy="658" r="6" fill="#2F855A"/>
+  <rect x="76" y="666" width="20" height="10" rx="5" fill="#2F855A"/>
+  <text x="118" y="654" fill="#22543D" font-size="18" font-weight="700">CRM</text>
+  <text x="118" y="680" fill="#3D5A73" font-size="13">只查询</text>
+  <text x="118" y="700" fill="#2F855A" font-size="12">只读 · 不是关系源头</text>
+
+  <!-- CENTER HUB -->
+  <rect x="572" y="168" width="456" height="544" rx="18" fill="#FFFFFF" stroke="#16324F" stroke-width="2.4"/>
+  <rect x="572" y="168" width="456" height="72" rx="18" fill="#16324F"/>
+  <rect x="572" y="220" width="456" height="20" fill="#16324F"/>
+  <circle cx="612" cy="204" r="16" fill="#C9A227"/>
+  <text x="612" y="210" fill="#16324F" font-size="14" font-weight="700" text-anchor="middle">核</text>
+  <text x="640" y="200" fill="#FFFFFF" font-size="24" font-weight="700">佣金中台</text>
+  <text x="640" y="224" fill="#D6E2EE" font-size="13">站在业务系统与 Fund 之间</text>
+
+  <!-- internal: 关系 规则 业绩 结算 -->
+  <rect x="596" y="264" width="408" height="196" rx="12" fill="#EAF2FA" stroke="#2B6CB0" stroke-width="1.6"/>
+  <text x="616" y="292" fill="#1A365D" font-size="16" font-weight="700">计算链路</text>
+  <rect x="616" y="312" width="84" height="56" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.4"/>
+  <text x="658" y="346" fill="#1A365D" font-size="16" font-weight="700" text-anchor="middle">关系</text>
+  <rect x="716" y="312" width="84" height="56" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.4"/>
+  <text x="758" y="346" fill="#1A365D" font-size="16" font-weight="700" text-anchor="middle">规则</text>
+  <rect x="816" y="312" width="84" height="56" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.4"/>
+  <text x="858" y="346" fill="#1A365D" font-size="16" font-weight="700" text-anchor="middle">业绩</text>
+  <rect x="916" y="312" width="68" height="56" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.4"/>
+  <text x="950" y="346" fill="#1A365D" font-size="16" font-weight="700" text-anchor="middle">结算</text>
+  <polyline points="700,340 716,340" fill="none" stroke="#2B6CB0" stroke-width="2"/>
+  <polyline points="800,340 816,340" fill="none" stroke="#2B6CB0" stroke-width="2"/>
+  <polyline points="900,340 916,340" fill="none" stroke="#2B6CB0" stroke-width="2"/>
+  <text x="616" y="400" fill="#3D5A73" font-size="13">关系 规则 业绩 结算</text>
+  <text x="616" y="424" fill="#5B6B7C" font-size="12">代发按规则计算；广告本期停在关系</text>
+  <text x="616" y="444" fill="#5B6B7C" font-size="12">结算金额大于 0 才提交 Fund</text>
+
+  <!-- internal: 查询 业绩佣金 -->
+  <rect x="596" y="480" width="408" height="204" rx="12" fill="#E8F6EF" stroke="#2F855A" stroke-width="1.6"/>
+  <text x="616" y="508" fill="#22543D" font-size="16" font-weight="700">查询出口</text>
+  <rect x="616" y="528" width="176" height="64" rx="8" fill="#FFFFFF" stroke="#2F855A" stroke-width="1.4"/>
+  <text x="704" y="566" fill="#22543D" font-size="16" font-weight="700" text-anchor="middle">查询</text>
+  <rect x="812" y="528" width="172" height="64" rx="8" fill="#FFFFFF" stroke="#2F855A" stroke-width="1.4"/>
+  <text x="898" y="566" fill="#22543D" font-size="16" font-weight="700" text-anchor="middle">业绩佣金</text>
+  <polyline points="792,560 812,560" fill="none" stroke="#2F855A" stroke-width="2"/>
+  <text x="616" y="624" fill="#3D5A73" font-size="13">查询 业绩佣金</text>
+  <text x="616" y="648" fill="#5B6B7C" font-size="12">向代发、财务、CRM 返回查询结果</text>
+  <text x="616" y="668" fill="#5B6B7C" font-size="12">财务可在入账失败时再次提交</text>
+
+  <!-- RIGHT: 商户中心 dashed -->
+  <rect x="1170" y="168" width="382" height="128" rx="12" fill="#FFFDF6" stroke="#B7791F" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="1190" y="204" fill="#744210" font-size="18" font-weight="700">商户中心</text>
+  <text x="1190" y="232" fill="#3D5A73" font-size="13">商户 ID，中台不另造编号</text>
+  <text x="1190" y="256" fill="#B7791F" font-size="12">只提供编号 · 虚线依赖</text>
+  <text x="1190" y="278" fill="#5B6B7C" font-size="12">介绍人、被介绍人沿用商户 ID</text>
+
+  <!-- RIGHT: Fund -->
+  <rect x="1170" y="328" width="382" height="148" rx="12" fill="#FFFFFF" stroke="#1F6B4A" stroke-width="1.8"/>
+  <rect x="1170" y="328" width="10" height="148" rx="4" fill="#1F6B4A"/>
+  <text x="1200" y="364" fill="#1C4532" font-size="18" font-weight="700">Fund</text>
+  <text x="1200" y="392" fill="#3D5A73" font-size="13">大于 0 才提交；小于 0 仅展示</text>
+  <text x="1200" y="418" fill="#1F6B4A" font-size="12">有商户 ID 即有资金账户</text>
+  <text x="1200" y="442" fill="#5B6B7C" font-size="12">中台不判断有没有资金账户</text>
+  <text x="1200" y="462" fill="#5B6B7C" font-size="12">找不到账户按入账失败处理</text>
+
+  <!-- RIGHT: 查询结果 -->
+  <rect x="1170" y="508" width="382" height="148" rx="12" fill="#FFFFFF" stroke="#2F855A" stroke-width="1.8"/>
+  <rect x="1170" y="508" width="10" height="148" rx="4" fill="#2F855A"/>
+  <text x="1200" y="544" fill="#22543D" font-size="18" font-weight="700">查询结果回传</text>
+  <text x="1200" y="572" fill="#3D5A73" font-size="13">中台 → 代发 / 财务 / CRM</text>
+  <text x="1200" y="598" fill="#2F855A" font-size="12">查询结果</text>
+  <text x="1200" y="622" fill="#5B6B7C" font-size="12">代发、财务、CRM 按权限取数</text>
+  <text x="1200" y="642" fill="#5B6B7C" font-size="12">CRM 本期不做录入</text>
+
+  <!-- RIGHT note under query -->
+  <rect x="1170" y="676" width="382" height="84" rx="12" fill="#F4F7FB" stroke="#A0AEC0" stroke-width="1.4"/>
+  <text x="1190" y="708" fill="#2D3748" font-size="14" font-weight="700">读写边界</text>
+  <text x="1190" y="732" fill="#4A5568" font-size="12">写入走代发 / 页面；广告只同步关系</text>
+  <text x="1190" y="752" fill="#4A5568" font-size="12">财务、CRM 以查询为主</text>
+
+  <!-- LEFT inbound connectors -->
+  <polyline points="430,216 500,216 500,300 572,300" fill="none" stroke="#2B6CB0" stroke-width="2.2"/>
+  <polygon points="572,300 560,294 560,306" fill="#2B6CB0"/>
+  <text x="438" y="208" fill="#2B6CB0" font-size="11">写入</text>
+
+  <polyline points="430,328 488,328 488,328 572,328" fill="none" stroke="#C05621" stroke-width="2.2"/>
+  <polygon points="572,328 560,322 560,334" fill="#C05621"/>
+  <text x="438" y="320" fill="#C05621" font-size="11">同步关系</text>
+
+  <polyline points="430,440 500,440 500,356 572,356" fill="none" stroke="#2C7A7B" stroke-width="2.2"/>
+  <polygon points="572,356 560,350 560,362" fill="#2C7A7B"/>
+  <text x="438" y="432" fill="#2C7A7B" font-size="11">页面写入</text>
+
+  <polyline points="430,552 512,552 512,560 572,560" fill="none" stroke="#6B46C1" stroke-width="2.2"/>
+  <polygon points="572,560 560,554 560,566" fill="#6B46C1"/>
+  <text x="438" y="544" fill="#6B46C1" font-size="11">查询 / 重提</text>
+
+  <polyline points="430,664 500,664 500,600 572,600" fill="none" stroke="#2F855A" stroke-width="2.2"/>
+  <polygon points="572,600 560,594 560,606" fill="#2F855A"/>
+  <text x="438" y="656" fill="#2F855A" font-size="11">只查询</text>
+
+  <!-- merchant dashed to center -->
+  <polyline points="1170,232 1100,232 1100,250 1028,250" fill="none" stroke="#B7791F" stroke-width="2.2" stroke-dasharray="8 6"/>
+  <polygon points="1028,250 1040,244 1040,256" fill="#B7791F"/>
+  <text x="1056" y="214" fill="#B7791F" font-size="12">商户 ID</text>
+
+  <!-- center to Fund -->
+  <polyline points="1028,390 1100,390 1100,402 1170,402" fill="none" stroke="#1F6B4A" stroke-width="2.4"/>
+  <polygon points="1170,402 1158,396 1158,408" fill="#1F6B4A"/>
+  <text x="1040" y="382" fill="#1F6B4A" font-size="12">应得金额</text>
+
+  <!-- center to query consumers, routed down then left as return -->
+  <polyline points="800,712 800,742 430,742 430,700" fill="none" stroke="#2F855A" stroke-width="2.2"/>
+  <polygon points="430,700 424,712 436,712" fill="#2F855A"/>
+  <text x="560" y="734" fill="#2F855A" font-size="13">查询结果 → 代发 / 财务 / CRM</text>
+
+  <!-- disconnected systems -->
+  <rect x="24" y="808" width="1552" height="108" rx="14" fill="#FBF6EE" stroke="#C05621" stroke-width="1.8" stroke-dasharray="8 6"/>
+  <text x="48" y="840" fill="#7B341E" font-size="16" font-weight="700">中台不连接</text>
+  <rect x="48" y="856" width="140" height="40" rx="8" fill="#FFFFFF" stroke="#C05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="118" y="882" fill="#7B341E" font-size="15" font-weight="700" text-anchor="middle">OMS</text>
+  <rect x="204" y="856" width="140" height="40" rx="8" fill="#FFFFFF" stroke="#C05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="274" y="882" fill="#7B341E" font-size="15" font-weight="700" text-anchor="middle">BI</text>
+  <rect x="360" y="856" width="140" height="40" rx="8" fill="#FFFFFF" stroke="#C05621" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="430" y="882" fill="#7B341E" font-size="15" font-weight="700" text-anchor="middle">马帮</text>
+  <text x="524" y="882" fill="#7B341E" font-size="14">中台不读取。这三套系统不进入本期对接范围。</text>
+
+  <!-- legend -->
+  <rect x="24" y="932" width="1552" height="84" rx="12" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1.4"/>
+  <text x="48" y="962" fill="#2D3748" font-size="14" font-weight="700">图例</text>
+  <line x1="108" y1="958" x2="156" y2="958" stroke="#2B6CB0" stroke-width="2.4"/>
+  <polygon points="156,958 146,953 146,963" fill="#2B6CB0"/>
+  <text x="166" y="963" fill="#3D5A73" font-size="13">实线：本期调用</text>
+  <line x1="320" y1="958" x2="368" y2="958" stroke="#B7791F" stroke-width="2.4" stroke-dasharray="7 5"/>
+  <polygon points="368,958 358,953 358,963" fill="#B7791F"/>
+  <text x="378" y="963" fill="#3D5A73" font-size="13">虚线：只取商户 ID</text>
+  <rect x="560" y="948" width="28" height="18" rx="4" fill="#FFFFFF" stroke="#C05621" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="598" y="963" fill="#3D5A73" font-size="13">虚线框：不连接</text>
+  <text x="48" y="994" fill="#5B6B7C" font-size="13">中台页面属于佣金中台自己的操作入口；广告系统本期只同步和调整关系，不进入计算。</text>
+</svg>
