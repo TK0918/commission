@@ -133,6 +133,17 @@
     document.querySelectorAll("[data-view]").forEach(function (btn) {
       btn.onclick = function () { openView(btn.getAttribute("data-view"), btn.getAttribute("data-biz")); };
     });
+    document.querySelectorAll("[data-rules]").forEach(function (btn) {
+      btn.onclick = function () {
+        const item = Store.findIntroducer(data, btn.getAttribute("data-biz"), btn.getAttribute("data-rules"));
+        CommissionRules.openIntroducer(data, item, {
+          onChange: function () {
+            data = Store.load();
+            render();
+          }
+        });
+      };
+    });
   }
 
   function fieldInput(label, id, value, placeholder) {
@@ -160,12 +171,13 @@
       "<th>业务线</th><th>介绍人商户 ID</th><th>介绍人名称</th><th>状态</th>" +
       sortHeader("rebateStart", "返佣开始") +
       sortHeader("rebateEnd", "返佣结束") +
-      "<th>返佣日期状态</th><th>默认结算周期</th><th>介绍客户数量</th>" +
+      "<th>返佣日期状态</th><th>默认结算周期</th><th>默认规则</th><th>介绍客户数量</th>" +
       sortHeader("createdAt", "创建时间") +
       "<th>创建来源</th><th>操作人</th><th class=\"ops\">操作</th>" +
       "</tr></thead><tbody>" +
       rows.map(function (item) {
         const writable = UI.canWrite(item.biz);
+        const writableRules = UI.canWriteRules(item.biz);
         const count = customerCount(item);
         const href = "relationships.html?biz=" + encodeURIComponent(item.biz) + "&introducerId=" + encodeURIComponent(item.merchantId);
         return "<tr>" +
@@ -177,6 +189,7 @@
           "<td>" + (item.rebateEnd || "长期") + "</td>" +
           "<td>" + UI.dateStatusTag(Store.rebateDateStatus(item.rebateStart, item.rebateEnd)) + "</td>" +
           '<td class="wrap">' + Store.cycleText(item) + "</td>" +
+          '<td class="wrap">' + Store.introducerDefaultRuleText(data, item) + "</td>" +
           '<td><a class="btn-link" href="' + href + '">' + count + "</a></td>" +
           "<td>" + UI.dash(item.createdAt) + "</td>" +
           "<td>" + UI.dash(item.createdSource) + "</td>" +
@@ -184,6 +197,7 @@
           '<td class="ops">' + (writable
             ? '<button class="btn-link" type="button" data-adjust="' + item.merchantId + '" data-biz="' + item.biz + '">调整</button>'
             : '<button class="btn-link" type="button" data-view="' + item.merchantId + '" data-biz="' + item.biz + '">查看</button>') +
+            '<button class="btn-link" type="button" data-rules="' + item.merchantId + '" data-biz="' + item.biz + '">' + (writableRules ? "规则" : "查看规则") + "</button>" +
           "</td></tr>";
       }).join("") +
       "</tbody></table>";

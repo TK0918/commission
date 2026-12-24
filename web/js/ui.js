@@ -27,6 +27,10 @@
     return (role === "运营" || role === "CRM") && biz === "代发";
   }
 
+  function canWriteRules(biz) {
+    return currentRole() === "运营" && biz === "代发";
+  }
+
   function renderShell(active) {
     const role = currentRole();
     document.body.insertAdjacentHTML("afterbegin",
@@ -120,6 +124,7 @@
     toast: toast,
     currentRole: currentRole,
     canWrite: canWrite,
+    canWriteRules: canWriteRules,
     renderShell: renderShell,
     openModal: openModal,
     closeModal: closeModal,

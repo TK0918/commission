@@ -175,7 +175,7 @@
           "<td>" + (item.rebateEnd || "长期") + "</td>" +
           "<td>" + UI.dateStatusTag(Store.rebateDateStatus(item.rebateStart, item.rebateEnd)) + "</td>" +
           '<td class="wrap">' + actualCycle(item) + "</td>" +
-          "<td>" + (item.hasRule ? "已配置" : "未配置") + "</td>" +
+          '<td class="wrap">' + Store.relationCurrentRuleText(data, item) + "</td>" +
           "<td>" + UI.dash(item.createdSource) + "</td>" +
           "<td>" + UI.dash(item.createdAt) + "</td>" +
           "<td>" + UI.dash(item.updatedAt) + "</td>" +
@@ -308,7 +308,6 @@
       intervalDays: cycle.intervalDays,
       cycleStart: cycle.cycleStart,
       settleDay: cycle.settleDay,
-      hasRule: false,
       createdAt: Store.nowStamp(),
       createdSource: "佣金",
       updatedAt: "",
@@ -332,8 +331,9 @@
     const writable = UI.canWrite(biz);
     const first = segments[0] || {};
     const creating = manageCtx.mode === "create";
+    const editing = manageCtx.mode === "adjust" || manageCtx.mode === "view";
     const selected = creating ? null : findRelation(manageCtx.selectedId);
-    const readonly = !writable;
+    const readonly = !writable || manageCtx.mode === "view";
     return '<div class="manage-layout">' +
       '<div class="manage-summary">' + biz + " · 介绍人商户 ID " + introducerId + " " + UI.dash(first.introducerName) +
         " · 被介绍人商户 ID " + refereeId + " " + UI.dash(first.refereeName) + "</div>" +
@@ -343,7 +343,7 @@
       "<th>创建来源</th><th>创建时间</th><th>修改时间</th><th>操作人</th><th>操作</th>" +
       "</tr></thead><tbody>" +
       segments.map(function (item) {
-        const selectedRow = !creating && item.id === manageCtx.selectedId;
+        const selectedRow = editing && item.id === manageCtx.selectedId;
         return '<tr class="' + (selectedRow ? "is-selected" : "") + '">' +
           "<td>" + item.id + "</td>" +
           "<td>" + UI.statusTag(item.status) + "</td>" +
@@ -351,7 +351,7 @@
           "<td>" + (item.rebateEnd || "长期") + "</td>" +
           "<td>" + UI.dateStatusTag(Store.rebateDateStatus(item.rebateStart, item.rebateEnd)) + "</td>" +
           '<td class="wrap">' + actualCycle(item) + "</td>" +
-          "<td>" + (item.hasRule ? "已配置" : "未配置") + "</td>" +
+          '<td class="wrap">' + Store.relationCurrentRuleText(data, item) + "</td>" +
           "<td>" + UI.dash(item.createdSource) + "</td>" +
           "<td>" + UI.dash(item.createdAt) + "</td>" +
           "<td>" + UI.dash(item.updatedAt) + "</td>" +
@@ -359,16 +359,19 @@
           "<td>" + (writable
             ? '<button class="btn-link" type="button" data-adjust="' + item.id + '">调整</button>'
             : '<button class="btn-link" type="button" data-view="' + item.id + '">查看</button>') +
+            '<button class="btn-link" type="button" data-rules="' + item.id + '">' + (UI.canWriteRules(item.biz) ? "规则" : "查看规则") + "</button>" +
           "</td></tr>";
       }).join("") +
       "</tbody></table></div>" +
-      '<div class="manage-form">' +
-        '<div class="manage-form__header"><strong>' + (creating ? "新建一段" : ((readonly ? "查看 " : "调整 ") + (selected ? selected.id : ""))) + "</strong></div>" +
-        (creating
-          ? formHtml(null, false, { biz: biz, introducerId: introducerId, refereeId: refereeId, introducerName: first.introducerName, refereeName: first.refereeName })
-          : formHtml(selected, readonly)) +
-        (writable ? '<div class="manage-form-actions"><button class="btn btn-primary" type="button" id="btnSaveSegment">保存</button></div>' : "") +
-      "</div>" +
+      (creating || editing
+        ? '<div class="manage-form">' +
+            '<div class="manage-form__header"><strong>' + (creating ? "新建一段" : ((readonly ? "查看 " : "调整 ") + (selected ? selected.id : ""))) + "</strong></div>" +
+            (creating
+              ? formHtml(null, false, { biz: biz, introducerId: introducerId, refereeId: refereeId, introducerName: first.introducerName, refereeName: first.refereeName })
+              : formHtml(selected, readonly)) +
+            (writable && !readonly ? '<div class="manage-form-actions"><button class="btn btn-primary" type="button" id="btnSaveSegment">保存</button></div>' : "") +
+          "</div>"
+        : "") +
     "</div>";
   }
 
@@ -397,6 +400,26 @@
         paintManage();
       };
     });
+    document.querySelectorAll("#activeModal [data-rules]").forEach(function (btn) {
+      btn.onclick = function () {
+        const relation = findRelation(btn.getAttribute("data-rules"));
+        const backBiz = manageCtx.biz;
+        const backIntroducer = manageCtx.introducerId;
+        const backReferee = manageCtx.refereeId;
+        const backId = relation.id;
+        CommissionRules.openRelation(data, relation, {
+          onChange: function () {
+            data = Store.load();
+            render();
+          },
+          onBack: function () {
+            data = Store.load();
+            render();
+            openManage(backBiz, backIntroducer, backReferee);
+          }
+        });
+      };
+    });
     if (UI.$("btnSaveSegment")) {
       UI.$("btnSaveSegment").onclick = function () {
         if (manageCtx.mode === "create") submitCreate();
@@ -410,13 +433,12 @@
   }
 
   function openManage(biz, introducerId, refereeId, selectedId, mode) {
-    const segments = segmentsOf(biz, introducerId, refereeId);
     manageCtx = {
       biz: biz,
       introducerId: introducerId,
       refereeId: refereeId,
-      mode: mode || (UI.canWrite(biz) ? "adjust" : "view"),
-      selectedId: selectedId || (segments[0] ? segments[0].id : "")
+      mode: mode || "",
+      selectedId: selectedId || ""
     };
     paintManage();
   }

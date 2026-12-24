@@ -220,7 +220,7 @@ a.btn-link { text-decoration: none; display: inline-flex; align-items: center; }
 .table-scroll { overflow: auto; }
 .admin-table {
   width: 100%;
-  min-width: 2080px;
+  min-width: 2280px;
   border-collapse: separate;
   border-spacing: 0;
 }
@@ -318,7 +318,52 @@ a.btn-link { text-decoration: none; display: inline-flex; align-items: center; }
   color: var(--ops-secondary);
   font-size: 13px;
 }
-.manage-table { min-width: 1080px; }
+.manage-table { min-width: 1280px; }
+.rule-table { min-width: 1180px; }
+.rule-table td:last-child,
+.manage-table td:last-child { white-space: nowrap; }
+.tier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0 8px;
+}
+.tier-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.tier-row input {
+  width: 100%;
+  height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--ops-field-border);
+  border-radius: var(--ops-radius-sm);
+  font: inherit;
+}
+.rule-example {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #f7f8fa;
+  border-radius: 6px;
+  color: var(--ops-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+.rule-example strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ops-foreground);
+  font-size: 13px;
+}
+.rule-example p { margin: 0 0 6px; }
+.rule-example p:last-child { margin-bottom: 0; }
+.rule-trial {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ops-border);
+}
 .manage-table th,
 .manage-table td { height: 44px; }
 .manage-table th:last-child,
@@ -330,7 +375,7 @@ a.btn-link { text-decoration: none; display: inline-flex; align-items: center; }
 }
 .manage-table th:last-child { background: #fafafa; }
 .manage-layout { display: flex; flex-direction: column; gap: 16px; }
-.manage-toolbar { display: flex; justify-content: flex-end; }
+.manage-toolbar { display: flex; justify-content: flex-end; gap: 8px; }
 .manage-table tr.is-selected td { background: #f5f8ff; }
 .manage-table tr.is-selected td:last-child { background: #f5f8ff; }
 .manage-form {
@@ -364,6 +409,18 @@ a.btn-link { text-decoration: none; display: inline-flex; align-items: center; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
+.form-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rule-block + .rule-block {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ops-border);
+}
+.rule-block__title {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.rule-block .form-grid + .form-grid { margin-top: 16px; }
 .form-field label {
   display: block;
   margin-bottom: 6px;
