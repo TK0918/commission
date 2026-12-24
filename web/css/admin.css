@@ -129,7 +129,7 @@ html, body {
 
 .filter-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  grid-template-columns: repeat(6, minmax(140px, 1fr));
   gap: 16px;
 }
 .filter-field label {
@@ -167,10 +167,17 @@ html, body {
   background: var(--ops-muted-surface);
   color: var(--ops-muted);
 }
+.filter-field--range { grid-column: span 2; }
+.datetime-range { display: flex; align-items: center; gap: 6px; }
+.datetime-range input { flex: 1; min-width: 0; }
+.datetime-sep { color: var(--ops-muted); font-size: 12px; white-space: nowrap; }
 .filter-actions {
   display: flex;
+  grid-column: -2 / -1;
   justify-content: flex-end;
-  align-items: end;
+  align-items: center;
+  align-self: end;
+  justify-self: end;
   gap: 8px;
 }
 
@@ -208,11 +215,12 @@ html, body {
   min-height: 22px;
 }
 .btn-link:hover:not(:disabled) { background: transparent; text-decoration: underline; }
+a.btn-link { text-decoration: none; display: inline-flex; align-items: center; }
 
 .table-scroll { overflow: auto; }
 .admin-table {
   width: 100%;
-  min-width: 1100px;
+  min-width: 2080px;
   border-collapse: separate;
   border-spacing: 0;
 }
@@ -303,6 +311,37 @@ html, body {
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 16px 40px rgba(0, 0, 0, .2);
+}
+.modal--wide { width: min(1280px, 96vw); }
+.manage-summary {
+  margin-bottom: 12px;
+  color: var(--ops-secondary);
+  font-size: 13px;
+}
+.manage-table { min-width: 1080px; }
+.manage-table th,
+.manage-table td { height: 44px; }
+.manage-table th:last-child,
+.manage-table td:last-child {
+  position: sticky;
+  right: 0;
+  background: #fff;
+  box-shadow: -8px 0 8px -8px rgba(0, 0, 0, .12);
+}
+.manage-table th:last-child { background: #fafafa; }
+.manage-layout { display: flex; flex-direction: column; gap: 16px; }
+.manage-toolbar { display: flex; justify-content: flex-end; }
+.manage-table tr.is-selected td { background: #f5f8ff; }
+.manage-table tr.is-selected td:last-child { background: #f5f8ff; }
+.manage-form {
+  border-top: 1px solid var(--ops-border);
+  padding-top: 16px;
+}
+.manage-form__header { margin-bottom: 12px; }
+.manage-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
 }
 .modal__header,
 .modal__footer {

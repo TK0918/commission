@@ -3,10 +3,11 @@
   const Store = window.CommissionStore;
   let data = Store.load();
   let filters = defaultFilters();
+  let sortKey = "createdAt";
   let sortDir = "desc";
 
   function defaultFilters() {
-    return { biz: "代发", merchantId: "", status: "全部", dateStatus: "全部" };
+    return { biz: "代发", merchantId: "", name: "", status: "全部", dateStatus: "全部", createdStart: "", createdEnd: "" };
   }
 
   function cycleFields(prefix, item) {
@@ -47,15 +48,43 @@
     };
   }
 
+  function customerCount(item) {
+    const ids = {};
+    (data.relationships || []).forEach(function (rel) {
+      if (rel.biz === item.biz && rel.introducerId === item.merchantId && rel.refereeId) {
+        ids[rel.refereeId] = true;
+      }
+    });
+    return Object.keys(ids).length;
+  }
+
+  function sortValue(item) {
+    if (sortKey === "rebateStart") return item.rebateStart || "";
+    if (sortKey === "rebateEnd") return item.rebateEnd || "9999-12-31";
+    return item.createdAt || "";
+  }
+
+  function sortHeader(key, label) {
+    const active = sortKey === key;
+    return '<th><button class="sort-trigger' + (active ? " is-active" : "") + '" type="button" data-sort="' + key + '">' +
+      label + (active ? (sortDir === "desc" ? " ↓" : " ↑") : "") + "</button></th>";
+  }
+
   function filteredRows() {
     return data.introducers.filter(function (item) {
       if (filters.biz && item.biz !== filters.biz) return false;
       if (filters.merchantId && item.merchantId !== filters.merchantId) return false;
+      if (filters.name && String(item.name || "").indexOf(filters.name) === -1) return false;
       if (filters.status !== "全部" && item.status !== filters.status) return false;
       if (filters.dateStatus !== "全部" && Store.rebateDateStatus(item.rebateStart, item.rebateEnd) !== filters.dateStatus) return false;
+      const createdDay = Store.createdDate(item.createdAt);
+      if (filters.createdStart && (!createdDay || createdDay < filters.createdStart)) return false;
+      if (filters.createdEnd && (!createdDay || createdDay > filters.createdEnd)) return false;
       return true;
     }).sort(function (a, b) {
-      return sortDir === "asc" ? a.rebateStart.localeCompare(b.rebateStart) : b.rebateStart.localeCompare(a.rebateStart);
+      const left = sortValue(a);
+      const right = sortValue(b);
+      return sortDir === "asc" ? left.localeCompare(right) : right.localeCompare(left);
     });
   }
 
@@ -66,15 +95,17 @@
       '<section class="admin-card"><div class="admin-card__body">' +
         '<div class="filter-grid">' +
           fieldSelect("业务线", "filterBiz", filters.biz, [["代发", "代发"], ["广告", "广告"]]) +
-          fieldInput("介绍人", "filterMerchant", filters.merchantId, "请输入介绍人") +
+          fieldInput("介绍人商户ID", "filterMerchant", filters.merchantId, "请输入介绍人商户ID") +
+          fieldInput("介绍人名称", "filterName", filters.name, "请输入介绍人名称") +
           fieldSelect("状态", "filterStatus", filters.status, [["全部", "全部"], ["启用", "启用"], ["停用", "停用"]]) +
           fieldSelect("返佣日期状态", "filterDateStatus", filters.dateStatus, [["全部", "全部"], ["未开始", "未开始"], ["返佣中", "返佣中"], ["已过期", "已过期"]]) +
+          fieldDateRange("创建时间", "filterCreatedStart", "filterCreatedEnd", filters.createdStart, filters.createdEnd) +
           '<div class="filter-actions"><button class="btn" type="button" id="btnReset">重置</button><button class="btn btn-primary" type="button" id="btnSearch">查询</button></div>' +
         "</div>" +
       "</div></section>" +
       '<section class="admin-card">' +
         '<div class="admin-card__header"><h2 class="admin-card__title">介绍人列表</h2>' +
-          (writableBiz ? '<button class="btn btn-primary" type="button" id="btnGrant">授予介绍人</button>' : "") +
+          (writableBiz ? '<button class="btn btn-primary" type="button" id="btnGrant">创建介绍人</button>' : "") +
         "</div>" +
         '<div class="table-scroll">' +
           (rows.length ? tableHtml(rows) : '<div class="empty-state">没有符合条件的介绍人</div>') +
@@ -85,10 +116,17 @@
     UI.$("btnSearch").onclick = onSearch;
     UI.$("btnReset").onclick = onReset;
     if (UI.$("btnGrant")) UI.$("btnGrant").onclick = function () { openGrant(); };
-    UI.$("sortStart").onclick = function () {
-      sortDir = sortDir === "desc" ? "asc" : "desc";
-      render();
-    };
+    document.querySelectorAll("[data-sort]").forEach(function (btn) {
+      btn.onclick = function () {
+        const key = btn.getAttribute("data-sort");
+        if (sortKey === key) sortDir = sortDir === "desc" ? "asc" : "desc";
+        else {
+          sortKey = key;
+          sortDir = "desc";
+        }
+        render();
+      };
+    });
     document.querySelectorAll("[data-adjust]").forEach(function (btn) {
       btn.onclick = function () { openAdjust(btn.getAttribute("data-adjust"), btn.getAttribute("data-biz")); };
     });
@@ -99,6 +137,14 @@
 
   function fieldInput(label, id, value, placeholder) {
     return '<div class="filter-field"><label>' + label + '</label><input id="' + id + '" value="' + value + '" placeholder="' + placeholder + '"></div>';
+  }
+
+  function fieldDateRange(label, startId, endId, startValue, endValue) {
+    return '<div class="filter-field filter-field--range"><label>' + label + '</label><div class="datetime-range">' +
+      '<input id="' + startId + '" type="date" value="' + startValue + '">' +
+      '<span class="datetime-sep">至</span>' +
+      '<input id="' + endId + '" type="date" value="' + endValue + '">' +
+      "</div></div>";
   }
 
   function fieldSelect(label, id, value, options) {
@@ -112,11 +158,16 @@
   function tableHtml(rows) {
     return '<table class="admin-table"><thead><tr>' +
       "<th>业务线</th><th>介绍人商户 ID</th><th>介绍人名称</th><th>状态</th>" +
-      '<th><button class="sort-trigger is-active" type="button" id="sortStart">返佣开始 ' + (sortDir === "desc" ? "↓" : "↑") + "</button></th>" +
-      "<th>返佣结束</th><th>返佣日期状态</th><th>默认结算周期</th><th class=\"ops\">操作</th>" +
+      sortHeader("rebateStart", "返佣开始") +
+      sortHeader("rebateEnd", "返佣结束") +
+      "<th>返佣日期状态</th><th>默认结算周期</th><th>介绍客户数量</th>" +
+      sortHeader("createdAt", "创建时间") +
+      "<th>创建来源</th><th>操作人</th><th class=\"ops\">操作</th>" +
       "</tr></thead><tbody>" +
       rows.map(function (item) {
         const writable = UI.canWrite(item.biz);
+        const count = customerCount(item);
+        const href = "relationships.html?biz=" + encodeURIComponent(item.biz) + "&introducerId=" + encodeURIComponent(item.merchantId);
         return "<tr>" +
           "<td>" + item.biz + "</td>" +
           "<td>" + item.merchantId + "</td>" +
@@ -126,6 +177,10 @@
           "<td>" + (item.rebateEnd || "长期") + "</td>" +
           "<td>" + UI.dateStatusTag(Store.rebateDateStatus(item.rebateStart, item.rebateEnd)) + "</td>" +
           '<td class="wrap">' + Store.cycleText(item) + "</td>" +
+          '<td><a class="btn-link" href="' + href + '">' + count + "</a></td>" +
+          "<td>" + UI.dash(item.createdAt) + "</td>" +
+          "<td>" + UI.dash(item.createdSource) + "</td>" +
+          "<td>" + UI.dash(item.operator) + "</td>" +
           '<td class="ops">' + (writable
             ? '<button class="btn-link" type="button" data-adjust="' + item.merchantId + '" data-biz="' + item.biz + '">调整</button>'
             : '<button class="btn-link" type="button" data-view="' + item.merchantId + '" data-biz="' + item.biz + '">查看</button>') +
@@ -136,15 +191,29 @@
 
   function onSearch() {
     const merchantId = UI.$("filterMerchant").value.trim();
+    const name = UI.$("filterName").value.trim();
+    const createdStart = UI.$("filterCreatedStart").value;
+    const createdEnd = UI.$("filterCreatedEnd").value;
     if (merchantId.length > 64) {
       UI.toast("介绍人商户 ID 超长", true);
+      return;
+    }
+    if (name.length > 128) {
+      UI.toast("介绍人名称超长", true);
+      return;
+    }
+    if (createdStart && createdEnd && createdEnd < createdStart) {
+      UI.toast("创建时间结束日期不得早于开始日期", true);
       return;
     }
     filters = {
       biz: UI.$("filterBiz").value,
       merchantId: merchantId,
+      name: name,
       status: UI.$("filterStatus").value,
-      dateStatus: UI.$("filterDateStatus").value
+      dateStatus: UI.$("filterDateStatus").value,
+      createdStart: createdStart,
+      createdEnd: createdEnd
     };
     render();
   }
@@ -175,7 +244,7 @@
   }
 
   function openGrant() {
-    UI.openModal("授予介绍人", formHtml(null, false), submitGrant);
+    UI.openModal("创建介绍人", formHtml(null, false), submitGrant);
     bindCycleToggle("form");
   }
 
@@ -204,11 +273,14 @@
       cycleType: cycle.cycleType,
       intervalDays: cycle.intervalDays,
       cycleStart: cycle.cycleStart,
-      settleDay: cycle.settleDay
+      settleDay: cycle.settleDay,
+      createdAt: Store.nowStamp(),
+      createdSource: "佣金",
+      operator: UI.currentRole() === "CRM" ? "crm.demo" : "ops.demo"
     });
     Store.save(data);
     UI.closeModal();
-    UI.toast("已授予介绍人");
+    UI.toast("已创建介绍人");
     render();
   }
 
