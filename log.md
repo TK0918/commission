@@ -82,3 +82,16 @@ PRD 升级到 0.5（`PRD/佣金中台第一期.md`），并同步飞书 PRD 画�
 - `PRD/佣金中台-1-关系.md` 升级到 0.7：规则改为 L1 挂介绍人、L2/L3 挂关系编号。介绍人、介绍关系两页补上规则入口和当前规则展示。管理关系打开时只展示关系段列表。未改飞书关系分册。
 - `AGENTS.md` 目录补上规则分册，阅读顺序改为同时读规则分册。`doc/历史对话.md` 新增第 12 章，记录 2026-12-24 规则口径。
 - 飞书规则分册 https://bestfulfill.feishu.cn/wiki/Vic9wpVviioVBIkFYDqcnAmWn6f 的 43 张表总宽统一为 1020px。短字段列按表头和短值留宽，长说明列吃剩余宽度。表头补浅灰底。6 张流程图保留。本地 PRD 未因表格调整再改。
+
+## 2026-12-25
+
+- 新增 `PRD/佣金中台-2-规则-对接.md`：给上游对接研发看的规则分册业务契约。写入含创建、修改、作废。查询含原有三个，以及当前可用规则、介绍人名下全部规则。创建不幂等。当前可用规则默认当天、可传业务日期，按介绍人只返回 L1，按关系返回各层可用规则，不选出最终那一条。
+- `PRD/佣金中台-2-规则.md` 升级到 0.3：第 4.9、5 章补上两个新查询、创建不幂等，以及修改、作废的传参。广告第一期怎么接改到第 5.12 节。
+- `PRD/佣金中台整体方案.md` 升级到 0.8：规则查询摘要补上两个新查询，并指向规则对接说明。
+- `PRD/佣金中台-1-关系-对接.md` 文末改为指向规则对接说明。
+- `AGENTS.md` 目录补上规则对接说明，规则分册改为 0.3，整体方案改为 0.8。`doc/历史对话.md` 新增第 13 章，记录 2026-12-25 规则对接确认。未改飞书 PRD。
+- 飞书整体方案 https://bestfulfill.feishu.cn/wiki/CZ4ZwdvpSihXovkE6U1cHm6BnWs 同步到本地 0.8。14 张流程图按 Markdown 中的 Mermaid 生成画板。67 张表总宽统一为 1020px。
+- 飞书关系分册 https://bestfulfill.feishu.cn/wiki/Uv4TwtgTei7TOak5iH8cB0rZnsf 同步到本地 0.7。6 张流程图保留为画板。66 张表总宽统一为 1020px。
+- 飞书规则分册 https://bestfulfill.feishu.cn/wiki/Vic9wpVviioVBIkFYDqcnAmWn6f 同步到本地 0.3。6 张流程图保留为画板。47 张表总宽统一为 1020px。
+- 新增飞书关系对接说明 https://bestfulfill.feishu.cn/wiki/P1NfwaXFcickn1kGsZpcKUILnXx ，按本地对接说明写入。11 张表总宽统一为 1020px。
+- 新增飞书规则对接说明 https://bestfulfill.feishu.cn/wiki/Ov9Awm82hi2vxykdJF1cfmbBnug ，按本地对接说明写入。13 张表总宽统一为 1020px。
